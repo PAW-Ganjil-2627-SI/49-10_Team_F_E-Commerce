@@ -1,0 +1,113 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef3f7;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.container.lebar {
+    max-width: 950px;
+}
+
+h1 {
+    color: #1a3a5c;
+    margin: 0 0 5px;
+}
+
+h2 {
+    color: #008080;
+    font-size: 18px;
+    margin-top: 0;
+}
+
+/* Form */
+label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Tombol */
+.tombol {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-simpan { background: #008080; }
+.btn-pindah { background: #1a3a5c; }
+.btn-edit   { background: #f0ad4e; padding: 5px 12px; }
+.btn-hapus  { background: #d9534f; padding: 5px 12px; }
+
+/* Tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #1a3a5c;
+    color: white;
+    padding: 10px;
+    font-size: 14px;
+}
+
+td {
+    padding: 9px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+    text-align: center;
+}
+
+tr:hover td {
+    background: #f1f8f8;
+}
+
+.kosong {
+    color: #888;
+    padding: 20px;
+}
+
+/* Label jenis layanan */
+.badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    color: white;
+    font-size: 12px;
+}
+
+.badge.reguler { background: #5a8dee; }
+.badge.express { background: #f0932b; }
