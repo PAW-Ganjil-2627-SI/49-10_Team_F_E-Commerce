@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Ekspedisi - Modul Ekspedisi Kirim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-800 to-teal-700 min-h-screen py-10 px-4">
+    @php
+        $kelas = 'w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-teal-600';
+    @endphp
+
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-xl border-t-8 border-teal-600 p-8">
+        <h1 class="text-2xl font-bold text-slate-800 text-center">Modul Ekspedisi Kirim</h1>
+        <p class="text-center text-teal-700 mb-6">Edit Data Kurir / Ekspedisi</p>
+
+        <form action="{{ route('ekspedisi.update', $ekspedisi) }}" method="POST">
+            @csrf
+            @method('PUT')
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Kode Kurir</label>
+                    <input type="text" name="kode_kurir" class="{{ $kelas }}"
+                           value="{{ old('kode_kurir', $ekspedisi->kode_kurir) }}">
+                    @error('kode_kurir') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Nama Kurir / Ekspedisi</label>
+                    <input type="text" name="nama_kurir" class="{{ $kelas }}"
+                           value="{{ old('nama_kurir', $ekspedisi->nama_kurir) }}">
+                    @error('nama_kurir') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Jenis Layanan</label>
+                    <select name="jenis_layanan" class="{{ $kelas }}">
+                        <option value="Reguler" {{ old('jenis_layanan', $ekspedisi->jenis_layanan) == 'Reguler' ? 'selected' : '' }}>Reguler</option>
+                        <option value="Express" {{ old('jenis_layanan', $ekspedisi->jenis_layanan) == 'Express' ? 'selected' : '' }}>Express</option>
+                    </select>
+                    @error('jenis_layanan') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Zona Pengiriman</label>
+                    <select name="zona" class="{{ $kelas }}">
+                        <option value="Zona 1 (Dalam Kota)" {{ old('zona', $ekspedisi->zona) == 'Zona 1 (Dalam Kota)' ? 'selected' : '' }}>Zona 1 (Dalam Kota)</option>
+                        <option value="Zona 2 (Dalam Pulau)" {{ old('zona', $ekspedisi->zona) == 'Zona 2 (Dalam Pulau)' ? 'selected' : '' }}>Zona 2 (Dalam Pulau)</option>
+                        <option value="Zona 3 (Luar Pulau)" {{ old('zona', $ekspedisi->zona) == 'Zona 3 (Luar Pulau)' ? 'selected' : '' }}>Zona 3 (Luar Pulau)</option>
+                    </select>
+                    @error('zona') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Tarif per Kg (Rp)</label>
+                    <input type="number" name="tarif_per_kg" class="{{ $kelas }}"
+                           value="{{ old('tarif_per_kg', $ekspedisi->tarif_per_kg) }}">
+                    @error('tarif_per_kg') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Estimasi Pengiriman (hari)</label>
+                    <input type="number" name="estimasi_hari" class="{{ $kelas }}"
+                           value="{{ old('estimasi_hari', $ekspedisi->estimasi_hari) }}">
+                    @error('estimasi_hari') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
+            <div class="flex gap-3 mt-6">
+                <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-lg text-sm">
+                    Update
+                </button>
+                <a href="{{ route('ekspedisi.index') }}"
+                   class="bg-slate-800 hover:bg-slate-700 text-white px-5 py-2 rounded-lg text-sm">
+                    Batal
+                </a>
+            </div>
+        </form>
+    </div>
+</body>
+</html> 
