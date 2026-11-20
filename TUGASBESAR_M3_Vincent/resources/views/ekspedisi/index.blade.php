@@ -11,9 +11,17 @@
 </body>
 </html>
 
+<form action="{{ route('logout') }}" method="POST" class="text-right mb-2">
+    @csrf
+    <span class="text-sm text-gray-600">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
+    <button type="submit" class="ml-2 bg-slate-800 text-white px-3 py-1 rounded text-xs">Logout</button>
+</form>
+
+@if (auth()->user()->role === 'admin')
 <a href="{{ route('ekspedisi.create') }}" class="inline-block bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm">
     &laquo; Tambah Data
 </a>
+@endif
 
 <div class="overflow-x-auto mt-4">
     <table class="w-full text-sm text-center">
@@ -45,6 +53,8 @@
         <td class="p-3">Rp {{ number_format($row->tarif_per_kg, 0, ',', '.') }}</td>
         <td class="p-3">{{ $row->estimasi_hari }} hari</td>
         <td class="p-3">
+
+            @if (auth()->user()->role === 'admin')
             <div class="flex gap-2 justify-center">
                 <a href="{{ route('ekspedisi.edit', $row) }}"
                    class="bg-amber-500 text-white px-3 py-1 rounded text-xs">
@@ -63,6 +73,7 @@
                     </button>
                 </form>
             </div>
+            @endif
         </td>
     </tr>
     @empty
