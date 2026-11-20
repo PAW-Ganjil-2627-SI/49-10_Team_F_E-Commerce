@@ -8,7 +8,7 @@ class Produk extends Model
 {
     protected $table = 'produk';
 
- protected $fillable = [
+    protected $fillable = [
         'nama_produk',
         'harga',
         'deskripsi',

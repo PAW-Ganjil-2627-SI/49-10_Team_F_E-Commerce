@@ -14,6 +14,7 @@
     <div class="logo">Ciganitri Store</div>
 
     <div class="header-menu">
+        <a href="{{ route('alamat.index') }}">Daftar Alamat</a>
         <a href="{{ route('produk.index') }}">Login Admin</a>
 
         <form action="{{ route('logout') }}" method="POST">

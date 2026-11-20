@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AlamatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProdukController;
+use Illuminate\Support\Facades\Route;
 
 // Halaman utama selalu menuju login
 Route::get('/', function () {
@@ -27,9 +28,10 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    Route::get('/alamat', [AlamatController::class, 'index'])->name('alamat.index');
+    Route::get('/alamat/form/{id?}', [AlamatController::class, 'form'])->name('alamat.form');
+    Route::post('/alamat/simpan', [AlamatController::class, 'simpan'])->name('alamat.simpan');
+    Route::get('/alamat/utama/{id}', [AlamatController::class, 'jadikanUtama'])->name('alamat.utama');
+    Route::get('/alamat/hapus/{id}', [AlamatController::class, 'hapus'])->name('alamat.hapus');
 });
-Route::get('/alamat', [AlamatController::class, 'index'])->name('alamat.index');
-Route::get('/alamat/form/{id?}', [AlamatController::class, 'form'])->name('alamat.form');
-Route::post('/alamat/simpan', [AlamatController::class, 'simpan'])->name('alamat.simpan');
-Route::get('/alamat/utama/{id}', [AlamatController::class, 'jadikanUtama'])->name('alamat.utama');
-Route::get('/alamat/hapus/{id}', [AlamatController::class, 'hapus'])->name('alamat.hapus');

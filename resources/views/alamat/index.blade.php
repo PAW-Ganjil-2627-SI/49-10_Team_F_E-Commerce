@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alamat Pengiriman</title>
-    <link rel="stylesheet" href="{{ asset('public/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
     <div class="container">
@@ -13,7 +13,7 @@
                 <h1>Alamat Pengiriman</h1>
                 <p>Kelola alamat yang digunakan untuk pengiriman pesanan.</p>
             </div>
-            <a href="{{ route('profil.index') }}" class="btn-secondary">← Kembali ke Profil</a>
+            <a href="{{ route('katalog') }}" class="btn-secondary">← Kembali ke Katalog</a>
         </div>
 
         <div class="card">
