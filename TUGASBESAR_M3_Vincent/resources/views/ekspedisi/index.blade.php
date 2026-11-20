@@ -5,6 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script src ='https://cdn.tailwindcss.com'></script>
+
+    <style>
+    
+    body {
+        background-color: #F5F0EB !important;
+        background-image: none !important;
+        color: #2B180D !important;
+    }
+    
+    .bg-slate-800 {
+        background-color: #3D2314 !important;
+    }
+    .bg-slate-800:hover {
+        background-color: #52301C !important;
+    }
+    .text-slate-800 {
+        color: #3D2314 !important;
+    }
+    .text-teal-700 {
+        color: #6F4E37 !important;
+    }
+    .border-t-8 {
+        border-color: #3D2314 !important;
+    }
+    table {
+        background-color: #FFFFFF !important;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+</style>  
 </head>
 <body>
     
@@ -34,7 +65,10 @@
                 <th class="p-3">Zona</th>
                 <th class="p-3">Tarif / Kg</th>
                 <th class="p-3">Estimasi</th>
+
+                @if (auth()->user()->role === 'admin')
                 <th class="p-3">Aksi</th>
+                  @endif
             </tr>
         </thead>
         <tbody>
@@ -52,9 +86,10 @@
         <td class="p-3">{{ $row->zona }}</td>
         <td class="p-3">Rp {{ number_format($row->tarif_per_kg, 0, ',', '.') }}</td>
         <td class="p-3">{{ $row->estimasi_hari }} hari</td>
+
+        @if (auth()->user()->role === 'admin')
         <td class="p-3">
 
-            @if (auth()->user()->role === 'admin')
             <div class="flex gap-2 justify-center">
                 <a href="{{ route('ekspedisi.edit', $row) }}"
                    class="bg-amber-500 text-white px-3 py-1 rounded text-xs">
@@ -73,8 +108,8 @@
                     </button>
                 </form>
             </div>
-            @endif
         </td>
+         @endif
     </tr>
     @empty
     <tr>

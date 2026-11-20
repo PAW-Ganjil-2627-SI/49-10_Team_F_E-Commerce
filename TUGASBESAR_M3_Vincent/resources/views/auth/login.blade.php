@@ -5,6 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Modul Ekspedisi Kirim</title>
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+    
+    body {
+        background-color: #F5F0EB !important;
+        background-image: none !important;
+        color: #2B180D !important;
+    }
+    .bg-slate-800 {
+        background-color: #3D2314 !important;
+    } 
+     .bg-slate-800:hover {
+        background-color: #52301C !important;
+    }
+    .text-slate-800 {
+        color: #3D2314 !important;
+    }
+    .text-teal-700 {
+        color: #6F4E37 !important;
+    }
+    .border-t-8 {
+        border-color: #3D2314 !important;
+    }
+    table {
+        background-color: #FFFFFF !important;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+</style>  
 </head>
 <body class="bg-gradient-to-br from-slate-800 to-teal-700 min-h-screen flex items-center justify-center px-4">
     <div class="w-full max-w-sm bg-white rounded-xl shadow-xl border-t-8 border-teal-600 p-8">
