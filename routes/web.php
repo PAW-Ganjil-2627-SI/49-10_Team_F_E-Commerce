@@ -10,15 +10,12 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// Login
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
-// Register
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
 
-// Halaman yang hanya bisa dibuka setelah login
 Route::middleware('auth')->group(function () {
 
     Route::get('/katalog', [ProdukController::class, 'katalog'])
