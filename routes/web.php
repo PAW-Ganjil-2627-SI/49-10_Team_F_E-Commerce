@@ -3,6 +3,7 @@
 use App\Http\Controllers\AlamatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\VoucherController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama selalu menuju login
@@ -32,3 +33,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/alamat/utama/{id}', [AlamatController::class, 'jadikanUtama'])->name('alamat.utama');
     Route::get('/alamat/hapus/{id}', [AlamatController::class, 'hapus'])->name('alamat.hapus');
 });
+
+Route::resource('vouchers', VoucherController::class);
