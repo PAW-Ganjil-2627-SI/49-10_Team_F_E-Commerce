@@ -87,10 +87,17 @@
         }
         .profile-card-actions {
             display: flex;
+            justify-content: space-between;
+            align-items: center;
             gap: 10px;
             flex-wrap: wrap;
             padding-top: 14px;
             border-top: 1px solid #f0e8e2;
+        }
+        .profile-password-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
         .btn-katalog {
             display: inline-block;
@@ -156,6 +163,21 @@
         .btn-simpan-password:hover {
             background: #150c08;
         }
+        .btn-logout {
+            display: inline-block;
+            background: #b3261e;
+            color: #ffffff;
+            border: 1px solid #b3261e;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .btn-logout:hover {
+            background: #8f1d17;
+        }
         .password-form-wrapper {
             margin-top: 18px;
             padding-top: 18px;
@@ -199,6 +221,42 @@
             gap: 10px;
             flex-wrap: wrap;
         }
+        .kelola-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .btn-login-admin {
+            display: inline-block;
+            background: #3b2921;
+            color: #ffffff;
+            border: 1px solid #3b2921;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .btn-login-admin:hover {
+            background: #271a14;
+        }
+        .btn-kelola-voucher {
+            display: inline-block;
+            background: #9c4a2a;
+            color: #ffffff;
+            border: 1px solid #9c4a2a;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .btn-kelola-voucher:hover {
+            background: #7d391f;
+        }
     </style>
 </head>
 <body>
@@ -237,7 +295,7 @@
                     </div>
                 </div>
 
-                <a href="{{ route('profil.edit') }}" class="btn-edit-profil">Edit Profil</a>
+                <a href="{{ route('profil.edit', auth()->id()) }}" class="btn-edit-profil">Edit Profil</a>
             </div>
 
             <div class="info-list">
@@ -272,9 +330,16 @@
             @endphp
 
             <div class="profile-card-actions">
-                <button type="button" id="togglePasswordBtn" class="btn-ubah-password" onclick="togglePasswordForm()">
-                    {{ $openPasswordForm ? 'Tutup Form Password' : 'Ubah Password' }}
-                </button>
+                <div class="profile-password-actions">
+                    <button type="button" id="togglePasswordBtn" class="btn-ubah-password" onclick="togglePasswordForm()">
+                        {{ $openPasswordForm ? 'Tutup Form Password' : 'Ubah Password' }}
+                    </button>
+                </div>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn-logout">Logout</button>
+                </form>
             </div>
 
             <div id="passwordFormWrapper" class="password-form-wrapper" style="{{ $openPasswordForm ? '' : 'display:none;' }}">
@@ -332,6 +397,20 @@
             @else
                 <p>Belum ada alamat yang sedang dipakai.</p>
             @endif
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <div>
+                    <h2>Kelola E-Commerce</h2>
+                    <p>Akses halaman admin dan pengelolaan voucher toko.</p>
+                </div>
+            </div>
+
+            <div class="kelola-actions">
+                <a href="{{ route('produk.index') }}" class="btn-login-admin">Kelola Produk</a>
+                <a href="{{ route('vouchers.index') }}" class="btn-kelola-voucher">Kelola Voucher</a>
+            </div>
         </div>
     </div>
 

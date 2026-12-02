@@ -6,6 +6,7 @@
     <title>Fashion Store</title>
 
     <link rel="stylesheet" href="{{ asset('css/produk.css') }}">
+
     <style>
         .header-menu {
             display: flex;
@@ -13,9 +14,7 @@
             gap: 14px;
             flex-wrap: wrap;
         }
-        .header-menu form {
-            margin: 0;
-        }
+
         .profile-nav-link {
             display: inline-flex;
             align-items: center;
@@ -29,6 +28,7 @@
             font-weight: 600;
             transition: background 0.2s ease, border-color 0.2s ease;
         }
+
         .profile-nav-link:hover {
             background: rgba(255, 255, 255, 0.24);
             border-color: #ffffff;
@@ -42,18 +42,21 @@
         <div class="logo">Ciganitri Store</div>
 
         <div class="header-menu">
-            <a href="{{ route('produk.index') }}">Login Admin</a>
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit">Logout</button>
-            </form>
-
             <a href="{{ route('profil.index') }}" class="profile-nav-link" title="Profil Saya">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                 </svg>
+
                 <span>Profil</span>
             </a>
         </div>
@@ -119,7 +122,7 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-        <p>&copy; 2026 Ciganitri Store. Terbaik </p>
+        <p>&copy; 2026 Ciganitri Store. Terbaik</p>
     </footer>
 
 </body>

@@ -40,3 +40,4 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::resource('vouchers', VoucherController::class);
+Route::resource('produk', ProdukController::class);

@@ -13,51 +13,83 @@
         }
 
         body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             font-family: Arial, sans-serif;
-            background: #f5f5f5;
+            background: #f8f6f3;
             color: #222;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 30px 20px;
+        /* BAR ATAS */
+        .top-bar {
+            background: #3b2921;
+            width: 100%;
         }
 
+        /* HEADER */
         .header {
-            display: flex;
-            justify-content: space-between;
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            flex-wrap: wrap;
             gap: 15px;
-            margin-bottom: 30px;
+        }
+
+        .btn-kembali {
+            justify-self: start;
+            display: inline-block;
+            background: white;
+            color: #3b2921;
+            padding: 12px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-kembali:hover {
+            background: #e8dfd8;
         }
 
         .header h1 {
+            color: white;
             font-size: 28px;
+            text-align: center;
+            white-space: nowrap;
         }
 
         .btn-tambah {
-        display: inline-block;
-        background: white;
-        color: #3b2921;
-        padding: 12px 22px;
-        border-radius: 6px;
-        text-decoration: none;
-        font-size: 15px;
-        font-weight: bold;
-        border: 1px solid #e5e0dc;
-        transition: 0.3s;
+            justify-self: end;
+            display: inline-block;
+            background: white;
+            color: #3b2921;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            border: 1px solid #e5e0dc;
+            transition: 0.3s;
         }
 
         .btn-tambah:hover {
             background: #e8dfd8;
         }
 
-        .btn-tambah:hover {
-            background: #444;
+        /* CONTAINER */
+        .container {
+            flex: 1;
+            width: 90%;
+            max-width: 1400px;
+            margin: 35px auto;
         }
 
+        /* NOTIFIKASI */
         .notifikasi {
             background: #d4edda;
             color: #155724;
@@ -66,6 +98,7 @@
             margin-bottom: 20px;
         }
 
+        /* GRID PRODUK */
         .grid-produk {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -85,7 +118,6 @@
             box-shadow: 0 6px 18px rgba(0,0,0,0.13);
         }
 
-        /* Link detail produk */
         .link-detail {
             display: block;
             text-decoration: none;
@@ -120,6 +152,7 @@
             margin-bottom: 12px;
         }
 
+        /* EDIT DAN HAPUS */
         .aksi {
             display: flex;
             justify-content: center;
@@ -155,6 +188,7 @@
             background: #bd2130;
         }
 
+        /* PRODUK KOSONG */
         .kosong {
             grid-column: 1 / -1;
             background: white;
@@ -163,6 +197,16 @@
             border-radius: 10px;
         }
 
+        /* FOOTER */
+        .bottom-bar {
+            background: #3b2921;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
         @media (max-width: 900px) {
             .grid-produk {
                 grid-template-columns: repeat(3, 1fr);
@@ -170,6 +214,28 @@
         }
 
         @media (max-width: 650px) {
+            .header {
+                width: 94%;
+                grid-template-columns: 1fr 1fr;
+                row-gap: 15px;
+            }
+
+            .header h1 {
+                grid-column: 1 / -1;
+                grid-row: 1;
+                font-size: 23px;
+            }
+
+            .btn-kembali {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .btn-tambah {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
             .grid-produk {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 13px;
@@ -180,11 +246,8 @@
             }
 
             .container {
-                padding: 20px 12px;
-            }
-
-            .header h1 {
-                font-size: 23px;
+                width: 94%;
+                margin: 20px auto;
             }
         }
 
@@ -192,86 +255,47 @@
             .grid-produk {
                 grid-template-columns: 1fr;
             }
+
+            .btn-kembali,
+            .btn-tambah {
+                padding: 10px;
+                font-size: 12px;
+            }
         }
-        /* BODY */
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background: #f8f6f3;
-            font-family: Arial, sans-serif;
-        }
-
-        /* BAR ATAS */
-        .top-bar {
-            background: #3b2921;
-            width: 100%;
-        }
-
-        /* JUDUL DAN TOMBOL */
-        .header {
-            max-width: 1400px;
-            margin: auto;
-            padding: 20px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header h1 {
-            color: white;
-            margin: 0;
-        }
-
-        /* AREA PRODUK */
-        .container {
-            flex: 1;
-            width: 76%;
-            max-width: 1400px;
-            margin: 35px auto;
-        }
-
-        /* BAR BAWAH */
-        .bottom-bar {
-            background: #3b2921;
-            color: white;
-            text-align: center;
-            padding: 22px;
-            font-size: 14px;
-        }
-
-
     </style>
 </head>
-
 
 <body>
 
     <!-- BAR ATAS -->
     <div class="top-bar">
+        <header class="header">
 
-        <div class="header">
+            <!-- KEMBALI -->
+            <a href="{{ route('profil.index') }}" class="btn-kembali">
+                ← Kembali
+            </a>
+
+            <!-- JUDUL TENGAH -->
             <h1>Katalog Produk</h1>
 
+            <!-- TAMBAH PRODUK -->
             <a href="{{ route('produk.create') }}" class="btn-tambah">
                 + Tambah Produk
             </a>
-        </div>
 
+        </header>
     </div>
 
+    <!-- DAFTAR PRODUK -->
     <div class="container">
 
-        <!-- Notifikasi -->
         @if(session('success'))
             <div class="notifikasi">
                 {{ session('success') }}
             </div>
         @endif
 
-        <!-- Daftar Produk -->
         <div class="grid-produk">
 
             @forelse($produk as $item)
@@ -308,7 +332,6 @@
 
                     </a>
 
-                    <!-- Tombol Edit dan Hapus -->
                     <div class="aksi">
 
                         <a href="{{ route('produk.edit', $item->id) }}"
@@ -337,20 +360,18 @@
 
                 <div class="kosong">
                     <h3>Belum Ada Produk</h3>
-                    <p>Silakan tambahkan produk terlebih dahulu</p>
+                    <p>Silakan tambahkan produk terlebih dahulu.</p>
                 </div>
 
             @endforelse
 
         </div>
-
     </div>
 
-    <!-- BAR BAWAH -->
+    <!-- FOOTER -->
     <footer class="bottom-bar">
         © 2026 Ciganitri Store. Terbaik
     </footer>
 
 </body>
-
 </html>
