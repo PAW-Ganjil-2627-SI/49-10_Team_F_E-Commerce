@@ -39,22 +39,43 @@
             resize: vertical;
         }
 
-        button, .back {
+        /* TOMBOL UPDATE */
+        button {
             display: inline-block;
             margin-top: 20px;
             padding: 11px 18px;
             border: none;
             border-radius: 5px;
-            background: #222;
+            background: #3b2921;
             color: white;
-            text-decoration: none;
             cursor: pointer;
+            font-weight: bold;
         }
 
-        .error {
-            color: red;
-            font-size: 14px;
+        button:hover {
+            background: #62402f;
         }
+
+        /* TOMBOL KEMBALI */
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            border-radius: 5px;
+            background: #e8dfd8;
+            color: #3b2921;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            background: #d8c4b6;
+        }
+
+                .error {
+                    color: red;
+                    font-size: 14px;
+                }
     </style>
 </head>
 

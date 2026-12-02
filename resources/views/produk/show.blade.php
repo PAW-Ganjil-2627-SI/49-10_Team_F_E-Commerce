@@ -30,7 +30,7 @@
             display: inline-block;
             margin-bottom: 20px;
             padding: 10px 18px;
-            background: #222;
+            background: #3b2921;
             color: white;
             text-decoration: none;
             border-radius: 6px;
@@ -100,7 +100,7 @@
             display: inline-block;
             margin-top: 20px;
             padding: 11px 20px;
-            background: #222;
+            background: #3b2921;
             color: white;
             text-decoration: none;
             border-radius: 6px;
