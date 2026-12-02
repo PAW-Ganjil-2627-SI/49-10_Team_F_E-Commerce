@@ -4,7 +4,9 @@ use App\Http\Controllers\AlamatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\VoucherController;
+use App\Http\Controllers\EkspedisiController;
 use Illuminate\Support\Facades\Route;
+
 
 // Halaman utama selalu menuju login
 Route::get('/', function () {
@@ -35,3 +37,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::resource('vouchers', VoucherController::class);
+Route::get('/ekspedisi', [EkspedisiController::class, 'index'])->name('ekspedisi.index');
+
+
+    Route::resource('ekspedisi', EkspedisiController::class)->except(['index', 'show']);
