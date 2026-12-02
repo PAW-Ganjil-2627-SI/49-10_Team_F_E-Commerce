@@ -3,10 +3,10 @@
 use App\Http\Controllers\AlamatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VoucherController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman utama selalu menuju login
 Route::get('/', function () {
     return redirect()->route('login');
 });
@@ -26,6 +26,11 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    Route::get('/profil', [ProfileController::class, 'index'])->name('profil.index');
+    Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profil.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profil.password');
 
     Route::get('/alamat', [AlamatController::class, 'index'])->name('alamat.index');
     Route::get('/alamat/form/{id?}', [AlamatController::class, 'form'])->name('alamat.form');

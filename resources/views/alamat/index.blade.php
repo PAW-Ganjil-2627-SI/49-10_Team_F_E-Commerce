@@ -13,7 +13,7 @@
                 <h1>Alamat Pengiriman</h1>
                 <p>Kelola alamat yang digunakan untuk pengiriman pesanan.</p>
             </div>
-            <a href="{{ route('katalog') }}" class="btn-secondary">← Kembali ke Katalog</a>
+            <a href="{{ route('profil.index') }}" class="btn-secondary">← Kembali ke Profil</a>
         </div>
 
         <div class="card">
