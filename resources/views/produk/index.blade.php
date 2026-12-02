@@ -38,11 +38,20 @@
         }
 
         .btn-tambah {
-            background: #222;
-            color: white;
-            text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 7px;
+        display: inline-block;
+        background: white;
+        color: #3b2921;
+        padding: 12px 22px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: bold;
+        border: 1px solid #e5e0dc;
+        transition: 0.3s;
+        }
+
+        .btn-tambah:hover {
+            background: #e8dfd8;
         }
 
         .btn-tambah:hover {
@@ -134,7 +143,7 @@
         }
 
         .btn-hapus {
-            background: #dc3545;
+            background: #db061b;
             color: white;
         }
 
@@ -184,104 +193,164 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* BODY */
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f8f6f3;
+            font-family: Arial, sans-serif;
+        }
+
+        /* BAR ATAS */
+        .top-bar {
+            background: #3b2921;
+            width: 100%;
+        }
+
+        /* JUDUL DAN TOMBOL */
+        .header {
+            max-width: 1400px;
+            margin: auto;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: white;
+            margin: 0;
+        }
+
+        /* AREA PRODUK */
+        .container {
+            flex: 1;
+            width: 76%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        /* BAR BAWAH */
+        .bottom-bar {
+            background: #3b2921;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+
     </style>
 </head>
 
+
 <body>
 
-<div class="container">
+    <!-- BAR ATAS -->
+    <div class="top-bar">
 
-    <!-- Header -->
-    <div class="header">
-        <h1>Katalog Produk</h1>
+        <div class="header">
+            <h1>Katalog Produk</h1>
 
-        <a href="{{ route('produk.create') }}" class="btn-tambah">
-            + Tambah Produk
-        </a>
+            <a href="{{ route('produk.create') }}" class="btn-tambah">
+                + Tambah Produk
+            </a>
+        </div>
+
     </div>
 
-    <!-- Notifikasi -->
-    @if(session('success'))
-        <div class="notifikasi">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div class="container">
 
-    <!-- Daftar Produk -->
-    <div class="grid-produk">
+        <!-- Notifikasi -->
+        @if(session('success'))
+            <div class="notifikasi">
+                {{ session('success') }}
+            </div>
+        @endif
 
-        @forelse($produk as $item)
+        <!-- Daftar Produk -->
+        <div class="grid-produk">
 
-            <div class="card-produk">
+            @forelse($produk as $item)
 
-                <!-- KLIK PRODUK UNTUK MELIHAT DETAIL -->
-                <a href="{{ route('produk.show', $item->id) }}"
-                   class="link-detail">
+                <div class="card-produk">
 
-                    @if($item->gambar)
-                        <img
-                            src="{{ asset('storage/' . $item->gambar) }}"
-                            alt="{{ $item->nama_produk }}"
-                            class="gambar-produk"
-                        >
-                    @else
-                        <div class="gambar-produk"
-                             style="display:flex; align-items:center; justify-content:center;">
-                            Tidak ada gambar
-                        </div>
-                    @endif
+                    <a href="{{ route('produk.show', $item->id) }}"
+                       class="link-detail">
 
-                    <h3 class="nama-produk">
-                        {{ $item->nama_produk }}
-                    </h3>
+                        @if($item->gambar)
+                            <img
+                                src="{{ asset('storage/' . $item->gambar) }}"
+                                alt="{{ $item->nama_produk }}"
+                                class="gambar-produk"
+                            >
+                        @else
+                            <div class="gambar-produk"
+                                 style="display:flex; align-items:center; justify-content:center;">
+                                Tidak ada gambar
+                            </div>
+                        @endif
 
-                    <p class="harga-produk">
-                        Rp{{ number_format($item->harga, 0, ',', '.') }}
-                    </p>
+                        <h3 class="nama-produk">
+                            {{ $item->nama_produk }}
+                        </h3>
 
-                    <span class="lihat-detail">
-                        Lihat detail produk
-                    </span>
+                        <p class="harga-produk">
+                            Rp{{ number_format($item->harga, 0, ',', '.') }}
+                        </p>
 
-                </a>
+                        <span class="lihat-detail">
+                            Lihat detail produk
+                        </span>
 
-                <!-- Tombol Edit dan Hapus -->
-                <div class="aksi">
-
-                    <a href="{{ route('produk.edit', $item->id) }}"
-                       class="btn-edit">
-                        Edit
                     </a>
 
-                    <form
-                        action="{{ route('produk.destroy', $item->id) }}"
-                        method="POST"
-                        onsubmit="return confirm('Yakin ingin menghapus produk ini?')"
-                    >
-                        @csrf
-                        @method('DELETE')
+                    <!-- Tombol Edit dan Hapus -->
+                    <div class="aksi">
 
-                        <button type="submit" class="btn-hapus">
-                            Hapus
-                        </button>
-                    </form>
+                        <a href="{{ route('produk.edit', $item->id) }}"
+                           class="btn-edit">
+                            Edit
+                        </a>
+
+                        <form
+                            action="{{ route('produk.destroy', $item->id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Yakin ingin menghapus produk ini?')"
+                        >
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="btn-hapus">
+                                Hapus
+                            </button>
+                        </form>
+
+                    </div>
 
                 </div>
 
-            </div>
+            @empty
 
-        @empty
+                <div class="kosong">
+                    <h3>Belum Ada Produk</h3>
+                    <p>Silakan tambahkan produk terlebih dahulu</p>
+                </div>
 
-            <div class="kosong">
-                <h3>Belum Ada Produk</h3>
-                <p>Silakan tambahkan produk terlebih dahulu</p>
-            </div>
+            @endforelse
 
-        @endforelse
+        </div>
 
     </div>
 
-</div>
+    <!-- BAR BAWAH -->
+    <footer class="bottom-bar">
+        © 2026 Ciganitri Store. Terbaik
+    </footer>
 
 </body>
+
 </html>
