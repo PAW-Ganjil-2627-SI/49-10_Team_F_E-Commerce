@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,7 +6,9 @@
 <title>Management Voucher & Promo</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -17,19 +18,51 @@ body {
     color: #3b261e;
 }
 
-.container { max-width: 1250px; margin: auto; }
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
 
+/* HEADER */
 .header {
     background: linear-gradient(135deg, #3b261e, #76513c);
     color: white;
     padding: 30px;
     border-radius: 12px;
     margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
-.header h1 { margin: 0 0 10px; }
-.header p { margin: 0; color: #e8d8c8; }
+.header-info h1 {
+    margin: 0 0 10px;
+}
 
+.header-info p {
+    margin: 0;
+    color: #e8d8c8;
+}
+
+.btn-kembali {
+    display: inline-block;
+    background: white;
+    color: #3b261e;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.btn-kembali:hover {
+    background: #e8d8c8;
+}
+
+/* SUMMARY */
 .summary {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -50,8 +83,11 @@ body {
     font-size: 14px;
 }
 
-.summary-card strong { font-size: 25px; }
+.summary-card strong {
+    font-size: 25px;
+}
 
+/* CONTENT */
 .content {
     background: white;
     padding: 25px;
@@ -68,6 +104,7 @@ body {
     margin-bottom: 20px;
 }
 
+/* BUTTON */
 button, .btn {
     border: none;
     border-radius: 6px;
@@ -77,13 +114,29 @@ button, .btn {
     font-size: 14px;
 }
 
-.primary { background: #6b4635; color: white; }
-.secondary { background: #d8c2ad; color: #3b261e; }
-.danger { background: #3b261e; color: white; }
+.primary {
+    background: #6b4635;
+    color: white;
+}
 
-button:hover, .btn:hover { opacity: .85; }
+.secondary {
+    background: #d8c2ad;
+    color: #3b261e;
+}
 
-.table-wrapper { overflow-x: auto; }
+.danger {
+    background: #3b261e;
+    color: white;
+}
+
+button:hover, .btn:hover {
+    opacity: .85;
+}
+
+/* TABLE */
+.table-wrapper {
+    overflow-x: auto;
+}
 
 table {
     width: 100%;
@@ -97,9 +150,16 @@ th, td {
     text-align: left;
 }
 
-th { background: #6b4635; color: white; }
-tbody tr:hover { background: #f7f3ee; }
+th {
+    background: #6b4635;
+    color: white;
+}
 
+tbody tr:hover {
+    background: #f7f3ee;
+}
+
+/* STATUS */
 .status {
     display: inline-block;
     padding: 6px 10px;
@@ -116,8 +176,12 @@ tbody tr:hover { background: #f7f3ee; }
     margin-bottom: 15px;
 }
 
-.empty { text-align: center; padding: 25px; }
+.empty {
+    text-align: center;
+    padding: 25px;
+}
 
+/* MODAL */
 .modal {
     display: none;
     position: fixed;
@@ -162,8 +226,13 @@ tbody tr:hover { background: #f7f3ee; }
     gap: 15px;
 }
 
-.form-group { margin-bottom: 15px; }
-.form-group.full { grid-column: 1 / -1; }
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
 
 label {
     display: block;
@@ -185,11 +254,37 @@ input, select, textarea {
     margin-top: 10px;
 }
 
+/* RESPONSIVE */
 @media(max-width: 650px) {
-    body { padding: 15px; }
-    .summary { grid-template-columns: 1fr; }
-    .form-grid { grid-template-columns: 1fr; }
-    .form-group.full { grid-column: auto; }
+    body {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .header-info h1 {
+        font-size: 22px;
+    }
+
+    .btn-kembali {
+        align-self: flex-end;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
 }
 </style>
 </head>
@@ -198,12 +293,23 @@ input, select, textarea {
 
 <div class="container">
 
+    <!-- HEADER -->
     <div class="header">
-        <h1>MANAGEMENT VOUCHER & PROMO</h1>
-        <p>Kelola voucher dan promo dengan mudah dalam satu halaman.</p>
+
+        <div class="header-info">
+            <h1>MANAGEMENT VOUCHER & PROMO</h1>
+            <p>Kelola voucher dan promo dengan mudah dalam satu halaman.</p>
+        </div>
+
+        <a href="{{ route('profil.index') }}" class="btn-kembali">
+            ← Kembali
+        </a>
+
     </div>
 
+    <!-- SUMMARY -->
     <div class="summary">
+
         <div class="summary-card">
             <h3>Total Voucher</h3>
             <strong>{{ $vouchers->count() }}</strong>
@@ -218,15 +324,20 @@ input, select, textarea {
             <h3>Voucher Nonaktif</h3>
             <strong>{{ $vouchers->where('status', 'Nonaktif')->count() }}</strong>
         </div>
+
     </div>
 
+    <!-- CONTENT -->
     <div class="content">
 
         @if(session('success'))
-            <div class="alert">{{ session('success') }}</div>
+            <div class="alert">
+                {{ session('success') }}
+            </div>
         @endif
 
         <div class="toolbar">
+
             <div>
                 <h2 style="margin:0 0 6px;">Daftar Voucher</h2>
                 <small>Data voucher dan promo yang tersimpan.</small>
@@ -235,9 +346,12 @@ input, select, textarea {
             <button class="primary" onclick="openAdd()">
                 + Tambah Voucher
             </button>
+
         </div>
 
+        <!-- TABEL VOUCHER -->
         <div class="table-wrapper">
+
             <table>
                 <thead>
                     <tr>
@@ -253,12 +367,20 @@ input, select, textarea {
                 </thead>
 
                 <tbody>
+
                     @forelse(($vouchers ?? collect()) as $index => $voucher)
+
                     <tr>
                         <td>{{ $index + 1 }}</td>
-                        <td><strong>{{ $voucher->kode }}</strong></td>
+
+                        <td>
+                            <strong>{{ $voucher->kode }}</strong>
+                        </td>
+
                         <td>{{ $voucher->nama }}</td>
+
                         <td>{{ $voucher->jenis_diskon }}</td>
+
                         <td>
                             @if($voucher->jenis_diskon == 'Nominal')
                                 Rp {{ number_format($voucher->nilai_diskon, 0, ',', '.') }}
@@ -266,10 +388,19 @@ input, select, textarea {
                                 {{ $voucher->nilai_diskon }}%
                             @endif
                         </td>
+
                         <td>{{ $voucher->kuota }}</td>
-                        <td><span class="status">{{ $voucher->status }}</span></td>
+
                         <td>
-                            <button class="secondary"
+                            <span class="status">
+                                {{ $voucher->status }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="secondary"
                                 onclick="openEdit(this)"
                                 data-url="{{ route('vouchers.update', $voucher->id) }}"
                                 data-kode="{{ $voucher->kode }}"
@@ -285,37 +416,62 @@ input, select, textarea {
                                 Edit
                             </button>
 
-                            <form action="{{ route('vouchers.destroy', $voucher->id) }}"
-                                  method="POST" style="display:inline"
-                                  onsubmit="return confirm('Yakin ingin menghapus voucher ini?')">
+                            <form
+                                action="{{ route('vouchers.destroy', $voucher->id) }}"
+                                method="POST"
+                                style="display:inline"
+                                onsubmit="return confirm('Yakin ingin menghapus voucher ini?')">
+
                                 @csrf
                                 @method('DELETE')
-                                <button class="danger" type="submit">Hapus</button>
+
+                                <button class="danger" type="submit">
+                                    Hapus
+                                </button>
+
                             </form>
+
                         </td>
                     </tr>
+
                     @empty
+
                     <tr>
-                        <td colspan="8" class="empty">Belum ada data voucher.</td>
+                        <td colspan="8" class="empty">
+                            Belum ada data voucher.
+                        </td>
                     </tr>
+
                     @endforelse
+
                 </tbody>
             </table>
+
         </div>
     </div>
 </div>
 
 <!-- MODAL TAMBAH DAN EDIT -->
 <div class="modal" id="voucherModal">
+
     <div class="modal-box">
 
         <div class="modal-header">
             <h2 id="modalTitle">Tambah Voucher</h2>
-            <button type="button" class="close" onclick="closeModal()">×</button>
+
+            <button
+                type="button"
+                class="close"
+                onclick="closeModal()">
+                ×
+            </button>
         </div>
 
-        <form id="voucherForm" method="POST"
-              action="{{ route('vouchers.store') }}">
+        <form
+            id="voucherForm"
+            method="POST"
+            action="{{ route('vouchers.store') }}">
+
             @csrf
 
             <div id="methodField"></div>
@@ -334,6 +490,7 @@ input, select, textarea {
 
                 <div class="form-group">
                     <label>Jenis Diskon</label>
+
                     <select name="jenis_diskon" id="jenis_diskon" required>
                         <option value="">Pilih jenis</option>
                         <option value="Persen">Persen</option>
@@ -343,36 +500,61 @@ input, select, textarea {
 
                 <div class="form-group">
                     <label>Nilai Diskon</label>
-                    <input type="number" name="nilai_diskon" id="nilai_diskon"
-                           min="0" step="any" required>
+
+                    <input
+                        type="number"
+                        name="nilai_diskon"
+                        id="nilai_diskon"
+                        min="0"
+                        step="any"
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label>Minimal Belanja</label>
-                    <input type="number" name="minimal_belanja"
-                           id="minimal_belanja" min="0" required>
+
+                    <input
+                        type="number"
+                        name="minimal_belanja"
+                        id="minimal_belanja"
+                        min="0"
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label>Kuota</label>
-                    <input type="number" name="kuota" id="kuota"
-                           min="0" required>
+
+                    <input
+                        type="number"
+                        name="kuota"
+                        id="kuota"
+                        min="0"
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label>Tanggal Mulai</label>
-                    <input type="date" name="tanggal_mulai"
-                           id="tanggal_mulai" required>
+
+                    <input
+                        type="date"
+                        name="tanggal_mulai"
+                        id="tanggal_mulai"
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label>Tanggal Berakhir</label>
-                    <input type="date" name="tanggal_berakhir"
-                           id="tanggal_berakhir" required>
+
+                    <input
+                        type="date"
+                        name="tanggal_berakhir"
+                        id="tanggal_berakhir"
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label>Status</label>
+
                     <select name="status" id="status" required>
                         <option value="Aktif">Aktif</option>
                         <option value="Nonaktif">Nonaktif</option>
@@ -381,51 +563,87 @@ input, select, textarea {
 
                 <div class="form-group full">
                     <label>Syarat dan Ketentuan</label>
-                    <textarea name="syarat" id="syarat" rows="3"></textarea>
+
+                    <textarea
+                        name="syarat"
+                        id="syarat"
+                        rows="3"></textarea>
                 </div>
 
             </div>
 
             <div class="form-actions">
-                <button type="submit" class="primary">Simpan Voucher</button>
-                <button type="button" class="secondary"
-                        onclick="closeModal()">Batal</button>
+
+                <button type="submit" class="primary">
+                    Simpan Voucher
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary"
+                    onclick="closeModal()">
+                    Batal
+                </button>
+
             </div>
 
         </form>
     </div>
 </div>
 
+<!-- JAVASCRIPT -->
 <script>
 const modal = document.getElementById('voucherModal');
 const form = document.getElementById('voucherForm');
 
 function openAdd() {
     form.reset();
+
     form.action = "{{ route('vouchers.store') }}";
+
     document.getElementById('methodField').innerHTML = '';
-    document.getElementById('modalTitle').textContent = 'Tambah Voucher';
+
+    document.getElementById('modalTitle').textContent =
+        'Tambah Voucher';
+
     modal.classList.add('show');
 }
 
 function openEdit(button) {
     form.reset();
+
     form.action = button.dataset.url;
 
     document.getElementById('methodField').innerHTML =
         '<input type="hidden" name="_method" value="PUT">';
 
-    document.getElementById('modalTitle').textContent = 'Edit Voucher';
+    document.getElementById('modalTitle').textContent =
+        'Edit Voucher';
 
     const fields = [
-        'kode', 'nama', 'jenis_diskon', 'nilai_diskon',
-        'minimal_belanja', 'kuota', 'tanggal_mulai',
-        'tanggal_berakhir', 'status', 'syarat'
+        'kode',
+        'nama',
+        'jenis_diskon',
+        'nilai_diskon',
+        'minimal_belanja',
+        'kuota',
+        'tanggal_mulai',
+        'tanggal_berakhir',
+        'status',
+        'syarat'
     ];
 
     const dataFields = [
-        'kode', 'nama', 'jenis', 'nilai', 'minimal',
-        'kuota', 'mulai', 'berakhir', 'status', 'syarat'
+        'kode',
+        'nama',
+        'jenis',
+        'nilai',
+        'minimal',
+        'kuota',
+        'mulai',
+        'berakhir',
+        'status',
+        'syarat'
     ];
 
     fields.forEach((field, index) => {
@@ -441,7 +659,9 @@ function closeModal() {
 }
 
 modal.addEventListener('click', function(event) {
-    if (event.target === modal) closeModal();
+    if (event.target === modal) {
+        closeModal();
+    }
 });
 </script>
 

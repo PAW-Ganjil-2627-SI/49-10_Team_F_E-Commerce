@@ -72,7 +72,7 @@ class ProdukController extends Controller
     }
 
     // Menyimpan perubahan produk
-    public function update(request $request, Produk $produk)
+    public function update(Request $request, Produk $produk)
     {
         $request->validate([
             'nama_produk' => 'required|max:255',
@@ -103,7 +103,7 @@ class ProdukController extends Controller
     }
 
     // Menghapus produk
-    public function delete(Produk $produk)
+    public function destroy(Produk $produk)
     {
         if ($produk->gambar) {
             Storage::disk('public')->delete($produk->gambar);

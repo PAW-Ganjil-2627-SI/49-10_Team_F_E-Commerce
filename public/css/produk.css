@@ -9,6 +9,9 @@ body {
     font-family: Arial, sans-serif;
     background: #f8f6f3;
     color: #3b2921;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* HEADER */
@@ -94,6 +97,7 @@ body {
 /* PRODUCT SECTION */
 .product-section {
     padding: 40px;
+    flex: 1;
 }
 
 .section-title {
@@ -173,7 +177,7 @@ body {
     color: white;
     text-align: center;
     padding: 22px;
-    margin-top: 40px;
+    margin-top: 0;
     font-size: 14px;
 }
 
