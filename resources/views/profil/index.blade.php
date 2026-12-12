@@ -410,6 +410,7 @@
             <div class="kelola-actions">
                 <a href="{{ route('produk.index') }}" class="btn-login-admin">Kelola Produk</a>
                 <a href="{{ route('vouchers.index') }}" class="btn-kelola-voucher">Kelola Voucher</a>
+                <a href="{{ route('ekspedisi.index') }}" class="btn-kelola-voucher">ekspedisi</a>
             </div>
         </div>
     </div>
