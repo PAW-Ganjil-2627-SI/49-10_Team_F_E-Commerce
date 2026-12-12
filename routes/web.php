@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VoucherController;
+use App\Http\Controllers\EkspedisiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -40,4 +41,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::resource('vouchers', VoucherController::class);
-Route::resource('produk', ProdukController::class);
+Route::get('/ekspedisi', [EkspedisiController::class, 'index'])->name('ekspedisi.index');
+
+
+    Route::resource('ekspedisi', EkspedisiController::class)->except(['index', 'show']);
