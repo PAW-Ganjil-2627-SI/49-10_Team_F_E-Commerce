@@ -120,4 +120,8 @@
     @endforelse
         </tbody>
     </table>
+
+    <a href="{{ route('profil.index') }}" class="btn-kembali">
+            ← Kembali
+    </a>
 </div>
