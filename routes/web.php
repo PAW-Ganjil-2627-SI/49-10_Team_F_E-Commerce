@@ -32,3 +32,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/alamat/utama/{id}', [AlamatController::class, 'jadikanUtama'])->name('alamat.utama');
     Route::get('/alamat/hapus/{id}', [AlamatController::class, 'hapus'])->name('alamat.hapus');
 });
+Route::resource('vouchers', VoucherController::class);
+
+Route::get('/ekspedisi', [EkspedisiController::class, 'index'])
+    ->name('ekspedisi.index');
+
+Route::resource('ekspedisi', EkspedisiController::class)
+    ->except(['index', 'show']);
+
+// API Endpoint T0
+Route::get('/api/produk', function () {
+    return \App\Models\Produk::all();
+});
