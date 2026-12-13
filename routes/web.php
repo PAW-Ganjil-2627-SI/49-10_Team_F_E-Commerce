@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VoucherController;
+use App\Http\Controllers\EkspedisiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -40,3 +41,31 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::resource('vouchers', VoucherController::class);
+
+Route::get('/ekspedisi', [EkspedisiController::class, 'index'])->name('ekspedisi.index');
+
+Route::resource('ekspedisi', EkspedisiController::class)->except(['index', 'show']);
+
+Route::get('/api/test', function () {
+    return response()->json([
+        'status' => 'success',
+        'message' => 'API Fashion Store berhasil diakses',
+        'data' => [
+            [
+                'id' => 1,
+                'nama_produk' => 'Kemeja',
+                'harga' => 150000
+            ],
+            [
+                'id' => 2,
+                'nama_produk' => 'Celana Jeans',
+                'harga' => 200000
+            ],
+            [
+                'id' => 3,
+                'nama_produk' => 'Jaket',
+                'harga' => 250000
+            ]
+        ]
+    ]);
+});
