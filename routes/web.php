@@ -45,27 +45,3 @@ Route::get('/ekspedisi', [EkspedisiController::class, 'index'])->name('ekspedisi
 
 
     Route::resource('ekspedisi', EkspedisiController::class)->except(['index', 'show']);
-
-Route::get('/api/test', function () {
-    return response()->json([
-        'status' => 'success',
-        'message' => 'API Fashion Store berhasil diakses',
-        'data' => [
-            [
-                'id' => 1,
-                'nama_produk' => 'Kemeja',
-                'harga' => 150000
-            ],
-            [
-                'id' => 2,
-                'nama_produk' => 'Celana Jeans',
-                'harga' => 200000
-            ],
-            [
-                'id' => 3,
-                'nama_produk' => 'Jaket',
-                'harga' => 250000
-            ]
-        ]
-    ]);
-});
